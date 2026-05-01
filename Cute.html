@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cute Cats</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap"
+    />
+    <link
+  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+  rel="stylesheet"
+  crossorigin="anonymous"
+/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+      :root {
+        --pink-light: #ffd6e0;
+        --pink-mid: #ffb3c6;
+        --pink-dark: #ff85a1;
+        --text-color: #7a4f5a;
+      }
+
+      .navbar {
+  position: relative;
+  z-index: 100;
+}
+
+      body {
+        background-color: var(--pink-light);
+        font-family: "Nurito", sans-serif;
+        color: var(--text-color);
+      }
+
+      .photoGaleri {
+         position: relative;
+  z-index: 10;
+        max-width: 290px;
+        border-radius: 50px;
+        padding: 10px;
+        box-shadow: 5px 5px 10px;
+        background-color: var(--pink-mid);
+      }
+      .photoGaleri:hover {
+        box-shadow: 8px 8px 13px var(--pink-dark);
+      }
+
+      .section-title {
+        background-image: url(assets/photos/bg.jpg);
+        font-size: 50px;
+        border: solid 2px var(--text-color);
+        width: 900px;
+        text-align: center;
+        margin-bottom: 40px;
+        box-shadow: 4px 4px 8px;
+      }
+
+      .cat-section {
+        background-image: url('assets/photos/bg2.jpg');
+        width: 900px;
+        margin-bottom: 60px;
+        padding-bottom: 60px;
+        border-radius: 40px;
+        box-shadow: 7px 7px 14px;
+        opacity: 0;
+        transform: translateY(40px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+      .cat-section.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+            .social-icon {
+  font-size: 40px;
+  color: var(--text-color);
+  margin: 10px;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.btn {
+  background-color: var(--pink-dark);
+  box-shadow: 5px 10px 10px var(--text-color);
+}
+
+.btn:hover {
+  background-color: var(--pink-mid);
+  box-shadow: 5px 10px 10px rgb(205, 137, 149);
+}
+
+.social-icon:hover {
+  color: var(--pink-dark);
+  transform: scale(1.2);
+}
+
+.bubble {
+  position: fixed;
+    z-index: 1;
+      bottom: 0;
+  width: 100px;
+  height: 100px;
+  overflow: hidden;
+  opacity: 0.6;
+  animation: floatUp 5s linear forwards;
+  pointer-events: none;
+  cursor: grab;
+  pointer-events: auto; /* ubah dari none ke auto */
+}
+
+.bubble img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes floatUp {
+  0% {
+    bottom: -100px;
+    transform: translateY(100vh) scale(0.5);
+    opacity: 0;
+  }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.6; }
+  100% {
+     bottom: 110vh;
+    transform: translateY(-150px) scale(1);
+    opacity: 0;
+  }
+}
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+          <img
+            src="assets/photos/logoCat.jpg"
+            alt="Logo"
+            width="80"
+            height="74"
+            style="border-radius: 100px"
+          />
+        </a>
+
+        <a
+          class="navbar-brand"
+          href="Cute.html"
+          style="
+            color: var(--text-color);
+            font-family: &quot;Times New Roman&quot;, Times, serif;
+            font-size: 40px;
+            font-style: italic;
+            padding: 10px;
+            border-radius: 20px;
+          "
+          >| The Gallery of Cats |</a
+        >
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="index.html"
+                >Back</a
+              >
+            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="navbarDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                Cute Cat
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                <li><a class="dropdown-item" href="#calico">Calico</a></li>
+                <li><a class="dropdown-item" href="#oren">Oren</a></li>
+                <li><a class="dropdown-item" href="#putih">Putih</a></li>
+                <li><a class="dropdown-item" href="#tuxedo">Tuxedo</a></li>
+                <li><hr class="dropdown-divider" /></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+<!-- Welcoming teks -->
+ <p style="background-color: var(--pink-mid); font-style: italic;" class="d-flex flex-column align-items-center py-4">Hai...Cat Addict! Selamat datang di Galeri 5 jenis kucing kita semua!
+</p>
+    <!-- Offcanvas |  -->
+<div class="text-center">
+  <button class="btn btn-primary" type="button" data-bs-toggle="offcanvas" data-bs-target="#staticBackdrop" aria-controls="staticBackdrop">
+    Check out fun facts about cat bubble stickers and cat photos
+  </button>
+</div>
+
+<div class="offcanvas offcanvas-start" data-bs-backdrop="static" tabindex="-1" id="staticBackdrop" aria-labelledby="staticBackdropLabel">
+  <div style="background-image: url('assets/photos/bg.jpg'); color: var(--text-color);" class="offcanvas-header">
+    <h5 class="offcanvas-title" id="staticBackdropLabel"><strong>TWO FUNFACTS</strong></h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div style="background-image: url('assets/photos/bg2.jpg'); opacity: 0.8; color: rgb(46, 40, 40); font-style: italic;" class="offcanvas-body">
+    <div><strong>
+      1. Kamu bisa menggeser setiap gelembung sticker kucing <br> <br>
+      2. Kamu bisa menekan foto kucing untuk memperbesar foto dan mendengar suara imut mereka
+    </strong>
+    </div>
+  </div>
+</div>
+    <!-- Galeri -->
+     <audio src="assets/audio/opening.mp3" autoplay></audio>
+    <div>
+      <div class="d-flex flex-column align-items-center py-4">
+        <!-- Calico -->
+        <div id="calico" class="cat-section text-center">
+          <h2 class="section-title">Calico Cat</h2>
+
+          <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <img
+              class="photoGaleri img-fluid"
+              src="assets/photos/calico.jpg"
+              alt="Calico Cat 1"
+              data-bs-toggle="modal"
+              data-bs-target="#fotoModal"
+              data-src="assets/photos/calico.jpg"
+              data-audio="assets/audio/kucing.mp3"
+            />
+            <img
+              class="photoGaleri img-fluid"
+              src="assets/photos/calico7.jpg"
+              alt="Calico Cat 2"
+              data-bs-toggle="modal"
+              data-bs-target="#fotoModal"
+              data-src="assets/photos/calico7.jpg"
+              data-audio="assets/audio/kucing1.mp3"
+            />
+          </div>
+          <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <img
+              class="photoGaleri img-fluid"
+              src="assets/photos/calico8.jpg"
+              alt="Calico Cat 3"
+              data-bs-toggle="modal"
+              data-bs-target="#fotoModal"
+              data-src="assets/photos/calico8.jpg"
+              data-audio="assets/audio/kucing2.mp3"
+            />
+            <img
+              class="photoGaleri img-fluid"
+              src="assets/photos/calico10.jpg"
+              alt="Calico Cat 4"
+              data-bs-toggle="modal"
+              data-bs-target="#fotoModal"
+              data-src="assets/photos/calico10.jpg"
+              data-audio="assets/audio/kucing3.mp3"
+            />
+          </div>
+          <div class="d-flex justify-content-center">
+            <img
+              class="photoGaleri img-fluid"
+              src="assets/photos/calico9.jpg"
+              alt="Calico Cat 5"
+              data-bs-toggle="modal"
+              data-bs-target="#fotoModal"
+              data-src="assets/photos/calico9.jpg"
+              data-audio="assets/audio/kucing.mp3"
+            />
+          </div>
+        </div>
+
+        <!-- Oren -->
+        <div id="oren" class="cat-section text-center">
+          <h2 class="section-title">Oren Cat</h2>
+          <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <img
+              class="photoGaleri img-fluid"
+              src="assets/photos/cat4.jpg"
+              alt="Oren Cat 1"
+              data-bs-toggle="modal"
+              data-bs-target="#fotoModal"
+              data-src="assets/photos/cat4.jpg"
+              data-audio="assets/audio/kucing.mp3"
+            />
+            <img
+              class="photoGaleri img-fluid"
+              src="assets/photos/cat4.1.jpg"
+              alt="Oren Cat 2"
+              data-bs-toggle="modal"
+              data-bs-target="#fotoModal"
+              data-src="assets/photos/cat4.1.jpg"
+              data-audio="assets/audio/kucing1.mp3"
+            />
+          </div>
+          <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <img
+              class="photoGaleri img-fluid"
+              src="assets/photos/cat4.2.jpg"
+              alt="Oren Cat 3"
+              data-bs-toggle="modal"
+              data-bs-target="#fotoModal"
+              data-src="assets/photos/cat4.2.jpg"
+              data-audio="assets/audio/kucing2.mp3"
+            />
+            <img
+              class="photoGaleri img-fluid"
+              src="assets/photos/cat4.3.jpg"
+              alt="Oren Cat 4"
+              data-bs-toggle="modal"
+              data-bs-target="#fotoModal"
+              data-src="assets/photos/cat4.3.jpg"
+              data-audio="assets/audio/kucing3.mp3"
+            />
+          </div>
+          <div class="d-flex justify-content-center">
+            <img
+              class="photoGaleri img-fluid"
+              src="assets/photos/cat4.4.jpg"
+              alt="Oren Cat 5"
+              data-bs-toggle="modal"
+              data-bs-target="#fotoModal"
+              data-src="assets/photos/cat4.4.jpg"
+              data-audio="assets/audio/kucing.mp3"
+            />
+          </div>
+        </div>
+
+        <!-- Putih -->
+        <div id="putih" class="cat-section text-center">
+          <h2 class="section-title">White Cat</h2>
+          <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <img
+              class="photoGaleri img-fluid"
+              src="assets/photos/putih.jpg"
+              alt="White Cat 1"
+              data-bs-toggle="modal"
+              data-bs-target="#fotoModal"
+              data-src="assets/photos/putih.jpg"
+              data-audio="assets/audio/kucing.mp3"
+            />
+            <img
+              class="photoGaleri img-fluid"
+              src="assets/photos/putih1.jpg"
+              alt="White Cat 2"
+              data-bs-toggle="modal"
+              data-bs-target="#fotoModal"
+              data-src="assets/photos/putih1.jpg"
+              data-audio="assets/audio/kucing1.mp3"
+            />
+          </div>
+          <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <img
+              class="photoGaleri img-fluid"
+              src="assets/photos/putih2.jpg"
+              alt="White Cat 3"
+              data-bs-toggle="modal"
+              data-bs-target="#fotoModal"
+              data-src="assets/photos/putih2.jpg"
+              data-audio="assets/audio/kucing2.mp3"
+            />
+            <img
+              class="photoGaleri img-fluid"
+              src="assets/photos/putih3.jpg"
+              alt="White Cat 4"
+              data-bs-toggle="modal"
+              data-bs-target="#fotoModal"
+              data-src="assets/photos/putih3.jpg"
+              data-audio="assets/audio/kucing3.mp3"
+            />
+          </div>
+          <div class="d-flex justify-content-center">
+            <img
+              class="photoGaleri img-fluid"
+              src="assets/photos/putih4.jpg"
+              alt="White Cat 5"
+              data-bs-toggle="modal"
+              data-bs-target="#fotoModal"
+              data-src="assets/photos/putih4.jpg"
+              data-audio="assets/audio/kucing.mp3"
+            />
+          </div>
+        </div>
+
+        <!-- Tuxedo Cat -->
+        <div id="tuxedo" class="cat-section text-center">
+          <h2 class="section-title">Tuxedo Cat</h2>
+          <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <img
+              class="photoGaleri img-fluid"
+              src="assets/photos/toxedo.jpg"
+              alt="Tuxedo Cat 1"
+              data-bs-toggle="modal"
+              data-bs-target="#fotoModal"
+              data-src="assets/photos/toxedo.jpg"
+              data-audio="assets/audio/kucing.mp3"
+            />
+            <img
+              class="photoGaleri img-fluid"
+              src="assets/photos/toxedo2.jpg"
+              alt="Tuxedo Cat 2"
+              data-bs-toggle="modal"
+              data-bs-target="#fotoModal"
+              data-src="assets/photos/toxedo2.jpg"
+              data-audio="assets/audio/kucing1.mp3"
+            />
+          </div>
+          <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <img
+              class="photoGaleri img-fluid"
+              src="assets/photos/toxedo3.jpg"
+              alt="Tuxedo Cat 3"
+              data-bs-toggle="modal"
+              data-bs-target="#fotoModal"
+              data-src="assets/photos/toxedo3.jpg"
+              data-audio="assets/audio/kucing2.mp3"
+            />
+            <img
+              class="photoGaleri img-fluid"
+              src="assets/photos/toxedo4.jpg"
+              alt="Tuxedo Cat 4"
+              data-bs-toggle="modal"
+              data-bs-target="#fotoModal"
+              data-src="assets/photos/toxedo4.jpg"
+              data-audio="assets/audio/kucing3.mp3"
+            />
+          </div>
+          <div class="d-flex justify-content-center">
+            <img
+              class="photoGaleri img-fluid"
+              src="assets/photos/toxedo1.jpg"
+              alt="Tuxedo Cat 5"
+              data-bs-toggle="modal"
+              data-bs-target="#fotoModal"
+              data-src="assets/photos/toxedo1.jpg"
+              data-audio="assets/audio/kucing.mp3"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--Modal : Live Demo -->
+    <div class="modal fade" id="fotoModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div
+          class="modal-content"
+          style="background-color: var(--pink-light); border-radius: 20px"
+        >
+          <div class="modal-header border-0">
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body text-center">
+            <img
+              id="modalFoto"
+              src="assets/photos/calico.jpg"
+              class="img-fluid"
+              style="border-radius: 20px"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- footer -->
+    <footer class="mt-5 py-4" style="background-color: var(--pink-mid); color: var(--text-color);">
+  <div class="container">
+    <div class="row text-center">
+      
+      <div class="col">
+        <h6 class="fw-bold">Cat-Adict</h6><div class="container">
+          <p>Website kucing lucu untuk para cat lover!</p>
+          
+          <a
+            href="https://www.instagram.com/annerafiz/"
+            target="_blank"
+            class="social-icon"
+            ><i class="fab fa-instagram"></i
+          ></a>
+          <a
+            href="https://github.com/anneisza"
+            target="_blank"
+            class="social-icon"
+            ><i class="fab fa-github"></i
+          ></a>
+          <a
+            href="https://www.linkedin.com/feed/"
+            target="_blank"
+            class="social-icon"
+            ><i class="fab fa-linkedin"></i
+          ></a>
+        </div>
+          </div>
+      </div>
+    </div>
+    <hr>
+    <p class="text-center mb-0"> © 2026 Cat-Adict. All rights reserved.</p>
+  </div>
+</footer>
+  </body>
+  
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"
+  ></script>
+  <script src="script.js"></script>
+</html>
